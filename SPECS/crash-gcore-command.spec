@@ -4,7 +4,7 @@
 Summary: Gcore extension module for the crash utility
 Name: crash-gcore-command
 Version: 1.3.1
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPLv2
 Group: Development/Debuggers
 Source: %{name}-%{version}.tar.gz
@@ -19,6 +19,7 @@ Requires: crash >= 5.1.5
 Patch0: rhel8_build.patch
 Patch1: upstream_1.5.0_equiv.patch
 Patch2: arm64_thread_struct_fpsimd_state.patch
+Patch3: pid_link.patch
 
 %description
 Command for creating a core dump file of a user-space task that was
@@ -29,6 +30,7 @@ running in a kernel dumpfile.
 %patch0 -p1 -b rhel8_build.patch
 %patch1 -p1 -b upstream_1.5.0_equiv.patch
 %patch2 -p1 -b arm64_thread_struct_fpsimd_state.patch
+%patch3 -p1 -b pid_link.patch
 
 %build
 make -f gcore.mk
@@ -48,6 +50,10 @@ rm -Rf $RPM_BUILD_ROOT
 %doc COPYING
 
 %changelog
+* Tue Jun 25 2019 Dave Anderson <anderson@redhat.com> - 1.3.1-4
+- Fix "invalid structure size: pid_link"
+  Resolves: rhbz#1722726
+
 * Tue Dec  4 2018 Dave Anderson <anderson@redhat.com> - 1.3.1-3
 - Fix x86_64 "invalid structure member offset: thread_struct_fs"
   Resolves: rhbz#1589019
