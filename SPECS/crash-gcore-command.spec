@@ -3,12 +3,12 @@
 #
 Summary: Gcore extension module for the crash utility
 Name: crash-gcore-command
-Version: 1.3.1
-Release: 4%{?dist}
+Version: 1.5.1
+Release: 1%{?dist}
 License: GPLv2
 Group: Development/Debuggers
-Source: %{name}-%{version}.tar.gz
-URL: http://people.redhat.com/anderson/extensions/%{name}-%{version}.tar.gz
+Source: https://github.com/crash-utility/crash-extensions/blob/master/%{name}-%{version}.tar.gz
+URL: https://crash-utility.github.io/extensions.html
 # Vendor: FUJITSU LIMITED
 # Packager: HATAYAMA Daisuke <d.hatayama@jp.fujitsu.com>
 ExclusiveOS: Linux
@@ -17,9 +17,6 @@ Buildroot: %{_tmppath}/%{name}-root
 BuildRequires: crash-devel >= 5.1.5, zlib-devel lzo-devel snappy-devel
 Requires: crash >= 5.1.5
 Patch0: rhel8_build.patch
-Patch1: upstream_1.5.0_equiv.patch
-Patch2: arm64_thread_struct_fpsimd_state.patch
-Patch3: pid_link.patch
 
 %description
 Command for creating a core dump file of a user-space task that was
@@ -28,9 +25,6 @@ running in a kernel dumpfile.
 %prep
 %setup -q -n %{name}-%{version}
 %patch0 -p1 -b rhel8_build.patch
-%patch1 -p1 -b upstream_1.5.0_equiv.patch
-%patch2 -p1 -b arm64_thread_struct_fpsimd_state.patch
-%patch3 -p1 -b pid_link.patch
 
 %build
 make -f gcore.mk
@@ -50,6 +44,10 @@ rm -Rf $RPM_BUILD_ROOT
 %doc COPYING
 
 %changelog
+* Wed Jul 8 2020 Bhupesh Sharma <bhsharma@redhat.com> - 1.5.1-1
+- Rebase crash-gcore-command to github upstream version crash-gcore-command-1.5.1
+  Resolves: rhbz#1851747
+
 * Tue Jun 25 2019 Dave Anderson <anderson@redhat.com> - 1.3.1-4
 - Fix "invalid structure size: pid_link"
   Resolves: rhbz#1722726
