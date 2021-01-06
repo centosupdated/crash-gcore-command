@@ -3,7 +3,7 @@
 #
 Summary: Gcore extension module for the crash utility
 Name: crash-gcore-command
-Version: 1.5.1
+Version: 1.6.0
 Release: 1%{?dist}
 License: GPLv2
 Group: Development/Debuggers
@@ -44,6 +44,10 @@ rm -Rf $RPM_BUILD_ROOT
 %doc COPYING
 
 %changelog
+* Wed Dec 2 2020 Bhupesh Sharma <bhsharma@redhat.com> - 1.6.0-1
+- Rebase crash-gcore-command to github upstream version crash-gcore-command-1.6.0
+  Resolves: rhbz#1903465
+
 * Wed Jul 8 2020 Bhupesh Sharma <bhsharma@redhat.com> - 1.5.1-1
 - Rebase crash-gcore-command to github upstream version crash-gcore-command-1.5.1
   Resolves: rhbz#1851747
