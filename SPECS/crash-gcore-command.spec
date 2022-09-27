@@ -1,14 +1,15 @@
 #
 # crash core analysis suite
 #
+%global reponame crash-gcore
 Summary: Gcore extension module for the crash utility
 Name: crash-gcore-command
-Version: 1.6.0
-Release: 1%{?dist}
+Version: 1.6.3
+Release: 2%{?dist}
 License: GPLv2
 Group: Development/Debuggers
-Source: https://github.com/crash-utility/crash-extensions/blob/master/%{name}-%{version}.tar.gz
-URL: https://crash-utility.github.io/extensions.html
+Source: https://github.com/fujitsu/crash-gcore/archive/v%{version}/%{name}-%{version}.tar.gz
+URL: https://github.com/fujitsu/crash-gcore
 # Vendor: FUJITSU LIMITED
 # Packager: HATAYAMA Daisuke <d.hatayama@jp.fujitsu.com>
 ExclusiveOS: Linux
@@ -16,23 +17,27 @@ ExclusiveArch: x86_64 %{ix86} arm aarch64 ppc64 ppc64le
 Buildroot: %{_tmppath}/%{name}-root
 BuildRequires: crash-devel >= 5.1.5, zlib-devel lzo-devel snappy-devel
 Requires: crash >= 5.1.5
-Patch0: rhel8_build.patch
+Patch0: 0001-coredump-use-MEMBER_-OFFSET-SIZE-instead-of-GCORE_-O.patch
+Patch1: 0002-gcore-defs-remove-definitions-and-initializations-fo.patch
+Patch2: 0003-gcore-fix-memory-allocation-failure-during-processin.patch
 
 %description
 Command for creating a core dump file of a user-space task that was
 running in a kernel dumpfile.
 
 %prep
-%setup -q -n %{name}-%{version}
-%patch0 -p1 -b rhel8_build.patch
+%setup -q -n %{reponame}-%{version}
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
 
 %build
-make -f gcore.mk
+make CFLAGS="%{optflags} -Wl,-z,now" -C src -f gcore.mk
 
 %install
 rm -Rf $RPM_BUILD_ROOT
 mkdir -p %{buildroot}%{_libdir}/crash/extensions/
-cp %{_builddir}/%{name}-%{version}/gcore.so %{buildroot}%{_libdir}/crash/extensions/
+cp %{_builddir}/%{reponame}-%{version}/src/gcore.so %{buildroot}%{_libdir}/crash/extensions/
 
 %clean
 rm -rf %{buildroot}
@@ -44,6 +49,11 @@ rm -Rf $RPM_BUILD_ROOT
 %doc COPYING
 
 %changelog
+* Tue Apr 12 2022 Tao Liu <ltao@redhat.com> - 1.6.3-2
+- Rebase to upstream crash-gcore-command-1.6.3
+- Fix memory allocation failure issue
+- Resolves: rhbz#2060355
+
 * Wed Dec 2 2020 Bhupesh Sharma <bhsharma@redhat.com> - 1.6.0-1
 - Rebase crash-gcore-command to github upstream version crash-gcore-command-1.6.0
   Resolves: rhbz#1903465
