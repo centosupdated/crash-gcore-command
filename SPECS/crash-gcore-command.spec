@@ -5,7 +5,7 @@
 Summary: Gcore extension module for the crash utility
 Name: crash-gcore-command
 Version: 1.6.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv2
 Group: Development/Debuggers
 Source: https://github.com/fujitsu/crash-gcore/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -49,10 +49,10 @@ rm -Rf $RPM_BUILD_ROOT
 %doc COPYING
 
 %changelog
-* Mon Feb 28 2022 Lianbo Jiang <lijiang@redhat.com> - 1.6.3-1
+* Tue Apr 12 2022 Tao Liu <ltao@redhat.com> - 1.6.3-2
 - Rebase to upstream crash-gcore-command-1.6.3
 - Fix memory allocation failure issue
-- Resolves: rhbz#2054066
+- Resolves: rhbz#2060355
 
 * Wed Dec 2 2020 Bhupesh Sharma <bhsharma@redhat.com> - 1.6.0-1
 - Rebase crash-gcore-command to github upstream version crash-gcore-command-1.6.0
