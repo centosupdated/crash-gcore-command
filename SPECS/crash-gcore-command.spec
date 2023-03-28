@@ -5,7 +5,7 @@
 Summary: Gcore extension module for the crash utility
 Name: crash-gcore-command
 Version: 1.6.3
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPLv2
 Group: Development/Debuggers
 Source: https://github.com/fujitsu/crash-gcore/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -20,6 +20,11 @@ Requires: crash >= 5.1.5
 Patch0: 0001-coredump-use-MEMBER_-OFFSET-SIZE-instead-of-GCORE_-O.patch
 Patch1: 0002-gcore-defs-remove-definitions-and-initializations-fo.patch
 Patch2: 0003-gcore-fix-memory-allocation-failure-during-processin.patch
+Patch3: 0001-x86-Fix-failure-of-collecting-vsyscall-mapping-due-t.patch
+Patch4: 0002-coredump-fix-segmentation-fault-caused-by-type-misma.patch
+Patch5: 0003-elf-fix-warning-message-caused-by-type-mismatch-of-o.patch
+Patch6: 0004-coredump-fix-unexpected-truncation-of-generated-core.patch
+Patch7: 0005-gcore.mk-fix-mismatch-of-_FILE_OFFSET_BITS-when-buil.patch
 
 %description
 Command for creating a core dump file of a user-space task that was
@@ -30,6 +35,11 @@ running in a kernel dumpfile.
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
 
 %build
 make CFLAGS="%{optflags} -Wl,-z,now" -C src -f gcore.mk
@@ -49,6 +59,10 @@ rm -Rf $RPM_BUILD_ROOT
 %doc COPYING
 
 %changelog
+* Fri Nov 18 2022 Lianbo Jiang <lijiang@redhat.com> - 1.6.3-3
+- Update to upstream commit d2795659986d
+- Resolves: rhbz#2119697
+
 * Tue Apr 12 2022 Tao Liu <ltao@redhat.com> - 1.6.3-2
 - Rebase to upstream crash-gcore-command-1.6.3
 - Fix memory allocation failure issue
