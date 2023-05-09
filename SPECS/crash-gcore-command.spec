@@ -3,7 +3,7 @@
 Summary: Gcore extension module for the crash utility
 Name: crash-gcore-command
 Version: 1.6.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv2
 Source0: https://github.com/fujitsu/crash-gcore/archive/v%{version}/%{name}-%{version}.tar.gz
 URL: https://github.com/fujitsu/crash-gcore
@@ -13,12 +13,21 @@ BuildRequires: crash-devel >= 5.1.5
 BuildRequires: gcc
 Requires: crash >= 5.1.5
 
+Patch0: 0001-coredump-use-MEMBER_-OFFSET-SIZE-instead-of-GCORE_-O.patch
+Patch1: 0002-gcore-defs-remove-definitions-and-initializations-fo.patch
+Patch2: 0003-gcore-fix-memory-allocation-failure-during-processin.patch
+Patch3: 0004-x86-Fix-failure-of-collecting-vsyscall-mapping-due-t.patch
+Patch4: 0005-coredump-fix-segmentation-fault-caused-by-type-misma.patch
+Patch5: 0006-elf-fix-warning-message-caused-by-type-mismatch-of-o.patch
+Patch6: 0007-coredump-fix-unexpected-truncation-of-generated-core.patch
+Patch7: 0008-gcore.mk-fix-mismatch-of-_FILE_OFFSET_BITS-when-buil.patch
+
 %description
 Command for creating a core dump file of a user-space task that was
 running in a kernel dump file.
 
 %prep
-%autosetup -n %{reponame}-%{version}
+%autosetup -n %{reponame}-%{version} -p1
 
 %build
 %make_build CFLAGS="%{optflags} -Wl,-z,now" -C src -f gcore.mk
@@ -34,6 +43,9 @@ install -m 0755 -t %{buildroot}%{_libdir}/crash/extensions %{_builddir}/%{repona
 %license COPYING
 
 %changelog
+* Fri Nov 18 2022 Lianbo Jiang <lijiang@redhat.com> - 1.6.3-2
+- Update to the latest commit d2795659986d
+
 * Mon Dec 27 2021 Lianbo Jiang <lijiang@redhat.com> - 1.6.3-1
 - Rebase to upstream 1.6.3
 
